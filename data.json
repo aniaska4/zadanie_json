@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "firstName": "Anna",
+      "lastName": "Kowalska",
+      "age": 28,
+      "interests": ["podróże", "fotografia", "sztuka"]
+    },
+    {
+      "firstName": "Jan",
+      "lastName": "Nowak",
+      "age": 35,
+      "interests": ["programowanie", "gry", "muzyka"]
+    },
+    {
+      "firstName": "Ewa",
+      "lastName": "Wiśniewska",
+      "age": 22,
+      "interests": ["moda", "fitness"]
+    }
+  ]
+}
