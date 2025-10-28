@@ -8,6 +8,23 @@
 
 // Wczytaj dane JSON i wyświetl w HTML
 
+function createNewUser(user) {
+  const userCard = document.createElement('div');
+
+  userCard.classList.add('user-card');
+
+  userCard.innerHTML = `
+    <h2> ${user.fullName} </h2>
+    <p> ${user.age} </p>
+    <p> Zainteresowania: </p>
+    <ul>
+      ${user.interests.map(interest =>  `<li>${interest}</li>`)}
+    </ul>   
+  `;
+
+  return userCard;
+}
+
 fetch('data.json')
   .then(response => response.json())
   .then(data => {
@@ -22,25 +39,17 @@ fetch('data.json')
     const userList = document.querySelector('#user-list');
 
     users.forEach(user => {
-      const userCard = document.createElement('div');
+      const newUser = createNewUser(user);     
 
-      userCard.classList.add('user-card');
-
-      userCard.innerHTML = `
-        <h2> ${user.fullName} </h2>
-        <p> ${user.age} </p>
-        <p> Zainteresowania: </p>
-        <ul>
-          ${user.interests.map(interest =>  `<li>${interest}</li>`)}
-        </ul>   
-      `;
-
-      userList.appendChild(userCard);
+      userList.appendChild(newUser);
     })
-
   })
 
-  // <div class="card-name">
-  // <h2></h2>
-  // <p></p>
-  // <p></p>
+  document.getElementById('user-form').addEventListener('submit', function(event) {
+    // Pobierz dane z formularza
+
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const age = document.getElementById('age').value.trim();
+    const interests = document.getElementById('interests').value.trim();
+  })
