@@ -46,10 +46,25 @@ fetch('data.json')
   })
 
   document.getElementById('user-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+
     // Pobierz dane z formularza
 
     const firstName = document.getElementById('firstName').value.trim();
     const lastName = document.getElementById('lastName').value.trim();
     const age = document.getElementById('age').value.trim();
     const interests = document.getElementById('interests').value.trim();
+    
+    const newUser = {
+      firstName,
+      lastName,
+      age, 
+      interests: interests.split(','),
+      fullName: `${firstName} ${lastName}`
+    }
+
+    const userList = document.querySelector('#user-list');
+    const card = createNewUser(newUser);
+
+    userList.appendChild(card);
   })
